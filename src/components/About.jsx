@@ -2,6 +2,7 @@ import React, { Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { Canvas } from '@react-three/fiber';
 import { GraduationCap, Award, BrainCircuit, Code, Sparkles, MapPin } from 'lucide-react';
+import { ErrorBoundary } from './ErrorBoundary';
 import HolographicCore from '../3d/HolographicCore';
 import { personalInfo } from '../data/personal';
 
@@ -97,11 +98,13 @@ export default function About({ isMobile = false }) {
           </div>
 
           <div className="w-full h-full">
-            <Canvas camera={{ position: [0, 0, 4.5], fov: 45 }} gl={{ alpha: true, antialias: true }}>
-              <Suspense fallback={null}>
-                <HolographicCore isMobile={isMobile} />
-              </Suspense>
-            </Canvas>
+            <ErrorBoundary>
+              <Canvas camera={{ position: [0, 0, 4.5], fov: 45 }} gl={{ alpha: true, antialias: true }}>
+                <Suspense fallback={null}>
+                  <HolographicCore isMobile={isMobile} />
+                </Suspense>
+              </Canvas>
+            </ErrorBoundary>
           </div>
 
           <div className="absolute bottom-4 right-4 z-10 font-mono text-[10px] text-slate-500 tracking-widest">

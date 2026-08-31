@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Canvas } from '@react-three/fiber';
 import { ArrowDown, Github, Linkedin, Mail, Sparkles, Terminal, Code2, Cpu } from 'lucide-react';
 import MagneticButton from './MagneticButton';
+import { ErrorBoundary } from './ErrorBoundary';
 import NeuralSphere from '../3d/NeuralSphere';
 import ParticleField from '../3d/ParticleField';
 import { personalInfo } from '../data/personal';
@@ -133,21 +134,23 @@ export default function Hero({ isMobile = false }) {
           <div className="absolute inset-0 bg-radial-gradient from-cyan-500/10 via-transparent to-transparent rounded-full blur-3xl pointer-events-none" />
 
           <div className="w-full h-full relative z-10">
-            <Canvas
-              camera={{ position: [0, 0, isMobile ? 8.2 : 7.2], fov: 45 }}
-              dpr={[1, isMobile ? 1.5 : 2]}
-              gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-            >
-              <Suspense fallback={null}>
-                <ambientLight intensity={0.7} />
-                <directionalLight position={[5, 8, 5]} intensity={1.2} color="#ffffff" />
-                <pointLight position={[-4, 4, 3]} color="#00f0ff" intensity={3} distance={15} />
-                <pointLight position={[4, -3, 2]} color="#8b5cf6" intensity={3} distance={15} />
+            <ErrorBoundary>
+              <Canvas
+                camera={{ position: [0, 0, isMobile ? 8.2 : 7.2], fov: 45 }}
+                dpr={[1, isMobile ? 1.5 : 2]}
+                gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+              >
+                <Suspense fallback={null}>
+                  <ambientLight intensity={0.7} />
+                  <directionalLight position={[5, 8, 5]} intensity={1.2} color="#ffffff" />
+                  <pointLight position={[-4, 4, 3]} color="#00f0ff" intensity={3} distance={15} />
+                  <pointLight position={[4, -3, 2]} color="#8b5cf6" intensity={3} distance={15} />
 
-                <NeuralSphere isMobile={isMobile} />
-                <ParticleField count={isMobile ? 50 : 120} isMobile={isMobile} />
-              </Suspense>
-            </Canvas>
+                  <NeuralSphere isMobile={isMobile} />
+                  <ParticleField count={isMobile ? 50 : 120} isMobile={isMobile} />
+                </Suspense>
+              </Canvas>
+            </ErrorBoundary>
           </div>
         </motion.div>
       </div>

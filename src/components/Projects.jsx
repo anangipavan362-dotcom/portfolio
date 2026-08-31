@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, Layers, Sparkles } from 'lucide-react';
 import { projectsData } from '../data/projects';
 import ProjectModal from './ProjectModal';
+import { ErrorBoundary } from './ErrorBoundary';
 import Ecommerce3D from '../3d/project-scenes/Ecommerce3D';
 import Sensor3D from '../3d/project-scenes/Sensor3D';
 import VoiceAssistant3D from '../3d/project-scenes/VoiceAssistant3D';
@@ -60,7 +61,9 @@ export default function Projects() {
                   <ArrowUpRight className="w-4 h-4" />
                 </div>
 
-                <MiniScene />
+                <ErrorBoundary>
+                  <MiniScene />
+                </ErrorBoundary>
               </div>
 
               {/* Card Content Body */}
