@@ -1,0 +1,130 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Code2, BrainCircuit, Wrench, Sparkles, CheckCircle2 } from 'lucide-react';
+import { skillCategories } from '../data/skills';
+
+const iconMap = {
+  Code2: Code2,
+  BrainCircuit: BrainCircuit,
+  Wrench: Wrench,
+  Sparkles: Sparkles
+};
+
+export default function Skills() {
+  const [activeTab, setActiveTab] = useState(skillCategories[0].id);
+
+  const currentCategory = skillCategories.find(c => c.id === activeTab) || skillCategories[0];
+  const IconComponent = iconMap[currentCategory.icon] || Code2;
+
+  return (
+    <section id="skills" className="relative py-24 px-4 md:px-8 max-w-6xl mx-auto">
+      {/* Header */}
+      <div className="mb-12">
+        <div className="flex items-center gap-2 font-mono text-xs text-cyan-400 tracking-widest uppercase mb-2">
+          <span className="w-2 h-2 rounded-full bg-cyan-400" />
+          <span>02 // CAPABILITIES MATRIX</span>
+        </div>
+        <h2 className="text-4xl md:text-5xl font-display font-bold text-white">
+          3D SKILLS <span className="text-gradient-purple">SYSTEM</span>
+        </h2>
+        <p className="text-slate-400 font-mono text-xs md:text-sm mt-2 max-w-xl">
+          Verified technical disciplines, core algorithmic knowledge, developer toolchains, and collaborative proficiencies.
+        </p>
+      </div>
+
+      {/* Category Navigation Tabs */}
+      <div className="flex flex-wrap gap-2 md:gap-3 mb-10">
+        {skillCategories.map((category) => {
+          const TabIcon = iconMap[category.icon] || Code2;
+          const isActive = activeTab === category.id;
+          return (
+            <button
+              key={category.id}
+              onClick={() => setActiveTab(category.id)}
+              className={`px-5 py-3 rounded-xl font-mono text-xs md:text-sm font-semibold tracking-wider transition-all duration-300 flex items-center gap-2.5 border ${
+                isActive
+                  ? 'bg-cyan-500/15 border-cyan-400 text-cyan-300 shadow-[0_0_20px_rgba(0,240,255,0.25)]'
+                  : 'glass-panel border-white/5 text-slate-400 hover:text-slate-200 hover:border-white/20'
+              }`}
+              data-cursor="hover"
+            >
+              <TabIcon className={`w-4 h-4 ${isActive ? 'text-cyan-400' : 'text-slate-500'}`} />
+              <span>{category.name}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Skill Category Content Panel */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeTab}
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -15 }}
+          transition={{ duration: 0.4 }}
+          className="glass-panel p-6 md:p-10 rounded-3xl border border-white/10 relative overflow-hidden"
+        >
+          <div className="flex items-center justify-between pb-6 mb-8 border-b border-white/10">
+            <div className="flex items-center gap-3">
+              <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
+                <IconComponent className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="text-xl md:text-2xl font-display font-bold text-white">
+                  {currentCategory.name}
+                </h3>
+                <p className="text-xs md:text-sm font-mono text-slate-400">
+                  {currentCategory.description}
+                </p>
+              </div>
+            </div>
+            <span className="font-mono text-xs text-cyan-400 hidden sm:inline tracking-wider">
+              {currentCategory.skills.length} NODES LOADED
+            </span>
+          </div>
+
+          {/* Interactive Skill Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {currentCategory.skills.map((skill, index) => (
+              <motion.div
+                key={skill.name}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: index * 0.06 }}
+                whileHover={{ y: -4, scale: 1.02 }}
+                className="p-5 rounded-2xl bg-slate-900/60 border border-white/5 hover:border-cyan-400/40 transition-all duration-300 group relative overflow-hidden shadow-lg"
+                data-cursor="hover"
+              >
+                <div
+                  className="absolute top-0 right-0 w-24 h-24 rounded-full blur-2xl opacity-20 group-hover:opacity-40 transition-opacity"
+                  style={{ backgroundColor: skill.color }}
+                />
+
+                <div className="flex items-start justify-between mb-3">
+                  <div className="font-display font-bold text-lg text-white group-hover:text-cyan-300 transition-colors">
+                    {skill.name}
+                  </div>
+                  <span
+                    className="px-2.5 py-0.5 rounded-full text-[10px] font-mono tracking-wider border font-medium"
+                    style={{
+                      borderColor: `${skill.color}55`,
+                      backgroundColor: `${skill.color}15`,
+                      color: skill.color
+                    }}
+                  >
+                    {skill.level}
+                  </span>
+                </div>
+
+                <p className="text-xs text-slate-400 leading-relaxed font-light">
+                  {skill.desc}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </AnimatePresence>
+    </section>
+  );
+}
