@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import LazyCanvas from '../LazyCanvas';
 
 function EcommerceObjects() {
   const groupRef = useRef();
@@ -87,9 +88,9 @@ function EcommerceObjects() {
 export default function Ecommerce3D() {
   return (
     <div className="w-full h-full min-h-[200px]">
-      <Canvas camera={{ position: [0, 0, 4.0], fov: 45 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
+      <LazyCanvas camera={{ position: [0, 0, 4.0], fov: 45 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
         <EcommerceObjects />
-      </Canvas>
+      </LazyCanvas>
     </div>
   );
 }

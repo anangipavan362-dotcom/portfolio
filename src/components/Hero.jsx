@@ -1,6 +1,6 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { Canvas } from '@react-three/fiber';
+import LazyCanvas from '../3d/LazyCanvas';
 import { ArrowDown, Github, Linkedin, Mail, FileDown, Sparkles, Terminal, Code2, Cpu } from 'lucide-react';
 import MagneticButton from './MagneticButton';
 import { ErrorBoundary } from './ErrorBoundary';
@@ -196,30 +196,28 @@ export default function Hero({ isMobile = false }) {
 
           <div className="w-full h-full relative z-10">
             <ErrorBoundary>
-              <Canvas
+              <LazyCanvas
                 camera={{ position: [0, 0, isMobile ? 8.2 : 7.2], fov: 45 }}
                 dpr={[1, isMobile ? 1.5 : 2]}
                 gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
               >
-                <Suspense fallback={null}>
-                  <ambientLight intensity={0.8} />
-                  <directionalLight position={[5, 8, 5]} intensity={1.2} color="#ffffff" />
-                  <pointLight position={[-4, 4, 3]} color="#00f0ff" intensity={3.2} distance={15} />
-                  <pointLight position={[4, -3, 2]} color="#8b5cf6" intensity={3.2} distance={15} />
+                <ambientLight intensity={0.8} />
+                <directionalLight position={[5, 8, 5]} intensity={1.2} color="#ffffff" />
+                <pointLight position={[-4, 4, 3]} color="#00f0ff" intensity={3.2} distance={15} />
+                <pointLight position={[4, -3, 2]} color="#8b5cf6" intensity={3.2} distance={15} />
 
-                  {/* 1. Procedural Neural Sphere */}
-                  <NeuralSphere isMobile={isMobile} />
+                {/* 1. Procedural Neural Sphere */}
+                <NeuralSphere isMobile={isMobile} />
 
-                  {/* 2. Floating 3D Holographic AI Labels */}
-                  <FloatingLabels isMobile={isMobile} />
+                {/* 2. Floating 3D Holographic AI Labels */}
+                <FloatingLabels isMobile={isMobile} />
 
-                  {/* 3. Ambient Particle Field */}
-                  <ParticleField count={isMobile ? 50 : 120} isMobile={isMobile} />
+                {/* 3. Ambient Particle Field */}
+                <ParticleField count={isMobile ? 50 : 120} isMobile={isMobile} />
 
-                  {/* 4. Perspective 3D Digital Grid */}
-                  <DigitalGrid isMobile={isMobile} />
-                </Suspense>
-              </Canvas>
+                {/* 4. Perspective 3D Digital Grid */}
+                <DigitalGrid isMobile={isMobile} />
+              </LazyCanvas>
             </ErrorBoundary>
           </div>
         </motion.div>

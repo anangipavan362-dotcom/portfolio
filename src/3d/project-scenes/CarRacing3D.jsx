@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import LazyCanvas from '../LazyCanvas';
 
 function CarRacingObjects() {
   const groupRef = useRef();
@@ -81,9 +82,9 @@ function CarRacingObjects() {
 export default function CarRacing3D() {
   return (
     <div className="w-full h-full min-h-[200px]">
-      <Canvas camera={{ position: [0, 1.8, 3.4], fov: 45 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
+      <LazyCanvas camera={{ position: [0, 1.8, 3.4], fov: 45 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
         <CarRacingObjects />
-      </Canvas>
+      </LazyCanvas>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import React, { useRef, useMemo } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import LazyCanvas from '../LazyCanvas';
 
 function SensorObjects() {
   const groupRef = useRef();
@@ -88,9 +89,9 @@ function SensorObjects() {
 export default function Sensor3D() {
   return (
     <div className="w-full h-full min-h-[200px]">
-      <Canvas camera={{ position: [0, 0.4, 3.8], fov: 45 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
+      <LazyCanvas camera={{ position: [0, 0.4, 3.8], fov: 45 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
         <SensorObjects />
-      </Canvas>
+      </LazyCanvas>
     </div>
   );
 }

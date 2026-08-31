@@ -12,12 +12,11 @@ import Achievements from './components/Achievements';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import AudioToggle from './components/AudioToggle';
+import ScrollProgressBar from './components/ScrollProgressBar';
 import { useMediaQuery } from './hooks/useMediaQuery';
-import { useScrollProgress } from './hooks/useScrollProgress';
 
 export default function App() {
   const isMobile = useMediaQuery('(max-width: 768px)');
-  const scrollProgress = useScrollProgress();
   const [mounted, setMounted] = useState(false);
   const [introFinished, setIntroFinished] = useState(false);
 
@@ -32,11 +31,8 @@ export default function App() {
       {/* 1. Cinematic Page Intro Sequence */}
       <PageIntro onComplete={() => setIntroFinished(true)} />
 
-      {/* 2. Scroll Progress Bar Indicator */}
-      <div
-        className="scroll-progress-bar"
-        style={{ transform: `scaleX(${scrollProgress})` }}
-      />
+      {/* 2. Scroll Progress Bar Indicator (isolated so scroll never re-renders App) */}
+      <ScrollProgressBar />
 
       {/* 3. Custom Desktop Spring Cursor */}
       <CustomCursor />
