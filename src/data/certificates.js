@@ -6,7 +6,7 @@ export const certificatesData = [
     completionDate: "March 29, 2026",
     status: "Verified Credential",
     badgeColor: "#00f0ff",
-    image: "./certificates/infosys-ai-certificate.png",
+    image: "/certificates/infosys-ai-certificate.png",
     skills: [
       "Artificial Intelligence Fundamentals",
       "Machine Learning Workflows",
@@ -24,7 +24,7 @@ export const certificatesData = [
     completionDate: "February 1, 2026",
     status: "Verified Credential",
     badgeColor: "#3b82f6",
-    image: "./certificates/cisco-cpp-certificate.png",
+    image: "/certificates/cisco-cpp-certificate.png",
     skills: [
       "C++ Core Syntax & Semantics",
       "Pointers & Memory Architecture",
@@ -44,7 +44,7 @@ export const certificatesData = [
     issueDate: "May 21, 2026",
     status: "Verified Credential",
     badgeColor: "#8b5cf6",
-    image: "./certificates/neo-computer-programming-certificate.png",
+    image: "/certificates/neo-computer-programming-certificate.png",
     skills: [
       "Algorithmic Problem Solving",
       "Data Structures & Optimization",

@@ -1,18 +1,19 @@
 import React, { Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { Canvas } from '@react-three/fiber';
-import { GraduationCap, Award, BrainCircuit, Code, Sparkles, MapPin } from 'lucide-react';
+import { GraduationCap, Award, BrainCircuit, Code, Sparkles, MapPin, CheckCircle2 } from 'lucide-react';
 import { ErrorBoundary } from './ErrorBoundary';
 import HolographicCore from '../3d/HolographicCore';
+import CardTilt from './CardTilt';
 import { personalInfo } from '../data/personal';
 
 export default function About({ isMobile = false }) {
   return (
     <section id="about" className="relative py-24 px-4 md:px-8 max-w-6xl mx-auto">
-      {/* Section Title Header */}
-      <div className="mb-12">
+      {/* Header */}
+      <div className="mb-14">
         <div className="flex items-center gap-2 font-mono text-xs text-cyan-400 tracking-widest uppercase mb-2">
-          <span className="w-2 h-2 rounded-full bg-cyan-400" />
+          <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_6px_#00f0ff]" />
           <span>01 // DIGITAL PROFILE</span>
         </div>
         <h2 className="text-4xl md:text-5xl font-display font-bold text-white">
@@ -20,17 +21,17 @@ export default function About({ isMobile = false }) {
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        {/* Left Column: Glass Profile Bio & Details */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        {/* Left Column: Glass Profile Bio */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-7 flex flex-col gap-6"
         >
           {/* Main Glass Panel */}
-          <div className="glass-panel p-8 md:p-10 rounded-3xl relative overflow-hidden border border-white/10">
+          <div className="glass-panel p-8 md:p-10 rounded-3xl relative overflow-hidden border border-white/10 shadow-2xl">
             <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -59,7 +60,7 @@ export default function About({ isMobile = false }) {
             </div>
           </div>
 
-          {/* 4 Metric Information Cards */}
+          {/* 4 Metric Information Cards with 3D Tilt */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {personalInfo.metrics.map((m, idx) => (
               <motion.div
@@ -68,28 +69,32 @@ export default function About({ isMobile = false }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="glass-panel p-4 rounded-2xl border border-white/5 hover:border-cyan-500/40 transition-all duration-300 group"
               >
-                <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider mb-1">
-                  {m.label}
-                </div>
-                <div className="text-base sm:text-lg font-display font-bold text-white group-hover:text-cyan-300 transition-colors">
-                  {m.value}
-                </div>
-                <div className="text-[10px] font-mono text-cyan-400/80 mt-1 truncate">
-                  {m.highlight}
-                </div>
+                <CardTilt
+                  className="glass-panel p-4 rounded-2xl border border-white/5 hover:border-cyan-500/40 transition-all duration-300 group h-full flex flex-col justify-between"
+                  maxTilt={8}
+                >
+                  <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider mb-1">
+                    {m.label}
+                  </div>
+                  <div className="text-base sm:text-lg font-display font-bold text-white group-hover:text-cyan-300 transition-colors">
+                    {m.value}
+                  </div>
+                  <div className="text-[10px] font-mono text-cyan-400/80 mt-1 truncate">
+                    {m.highlight}
+                  </div>
+                </CardTilt>
               </motion.div>
             ))}
           </div>
         </motion.div>
 
-        {/* Right Column: 3D Holographic AI Core Canvas */}
+        {/* Right Column: 3D Holographic AI Core */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-5 h-[360px] md:h-[450px] rounded-3xl glass-panel relative overflow-hidden border border-cyan-500/20 p-2 flex flex-col justify-between"
         >
           <div className="absolute top-4 left-4 z-10 flex items-center gap-2 font-mono text-[11px] text-cyan-400 tracking-wider">
@@ -99,7 +104,7 @@ export default function About({ isMobile = false }) {
 
           <div className="w-full h-full">
             <ErrorBoundary>
-              <Canvas camera={{ position: [0, 0, 4.5], fov: 45 }} gl={{ alpha: true, antialias: true }}>
+              <Canvas camera={{ position: [0, 0, 4.5], fov: 45 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
                 <Suspense fallback={null}>
                   <HolographicCore isMobile={isMobile} />
                 </Suspense>

@@ -8,7 +8,6 @@ export default function CustomCursor() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // Only enable on non-touch devices with fine pointers
     const isTouch = window.matchMedia('(pointer: coarse)').matches;
     if (isTouch) return;
 
@@ -79,7 +78,7 @@ export default function CustomCursor() {
         )}
       </motion.div>
 
-      {/* Center Precise Dot */}
+      {/* Center Dot */}
       <motion.div
         className="fixed top-0 left-0 w-2 h-2 -ml-1 -mt-1 bg-cyan-400 rounded-full pointer-events-none shadow-[0_0_10px_#00f0ff]"
         animate={{

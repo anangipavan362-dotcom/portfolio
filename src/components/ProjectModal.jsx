@@ -5,6 +5,7 @@ import Ecommerce3D from '../3d/project-scenes/Ecommerce3D';
 import Sensor3D from '../3d/project-scenes/Sensor3D';
 import VoiceAssistant3D from '../3d/project-scenes/VoiceAssistant3D';
 import CarRacing3D from '../3d/project-scenes/CarRacing3D';
+import { ErrorBoundary } from './ErrorBoundary';
 
 const sceneMap = {
   ecommerce: Ecommerce3D,
@@ -20,8 +21,8 @@ export default function ProjectModal({ project, onClose }) {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 overflow-y-auto bg-black/80 backdrop-blur-xl">
-        {/* Backdrop */}
+      <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 overflow-y-auto bg-black/85 backdrop-blur-2xl">
+        {/* Backdrop click to close */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -30,13 +31,13 @@ export default function ProjectModal({ project, onClose }) {
           className="fixed inset-0"
         />
 
-        {/* Modal Container */}
+        {/* Modal Window */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           transition={{ type: "spring", damping: 25, stiffness: 300 }}
-          className="relative z-10 w-full max-w-4xl max-h-[90vh] overflow-y-auto glass-panel bg-slate-950/95 border border-cyan-500/30 rounded-3xl p-6 md:p-10 shadow-[0_25px_70px_rgba(0,0,0,0.9)]"
+          className="relative z-10 w-full max-w-4xl max-h-[90vh] overflow-y-auto glass-panel bg-slate-950/95 border border-cyan-500/30 rounded-3xl p-6 md:p-10 shadow-[0_25px_80px_rgba(0,0,0,0.9)]"
         >
           {/* Close Button */}
           <button
@@ -64,20 +65,22 @@ export default function ProjectModal({ project, onClose }) {
 
           {/* 3D Visual Showcase Container */}
           <div className="w-full h-64 md:h-80 rounded-2xl bg-slate-900/80 border border-white/10 relative overflow-hidden mb-8">
-            <div className="absolute top-3 left-3 z-10 font-mono text-[11px] text-cyan-400 bg-slate-950/60 px-2.5 py-1 rounded-md border border-white/5">
+            <div className="absolute top-3 left-3 z-10 font-mono text-[11px] text-cyan-400 bg-slate-950/70 px-2.5 py-1 rounded-md border border-white/5">
               3D INTERACTIVE SCENE
             </div>
-            <SceneComponent />
+            <ErrorBoundary>
+              <SceneComponent />
+            </ErrorBoundary>
           </div>
 
-          {/* Overview & Deep Architecture */}
+          {/* Overview & Architecture */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
             <div>
               <h3 className="text-lg font-display font-bold text-white mb-3 flex items-center gap-2">
                 <Code2 className="w-4 h-4 text-cyan-400" />
                 <span>Project Description</span>
               </h3>
-              <p className="text-slate-300 text-sm leading-relaxed mb-4">
+              <p className="text-slate-300 text-sm leading-relaxed mb-4 font-light">
                 {project.extendedDescription || project.description}
               </p>
               <div className="p-4 rounded-xl bg-cyan-500/5 border border-cyan-500/20">
@@ -101,7 +104,7 @@ export default function ProjectModal({ project, onClose }) {
                     <div className="text-xs font-mono font-bold text-cyan-400">
                       Layer {idx + 1}: {layer.name}
                     </div>
-                    <div className="text-xs text-slate-400 mt-0.5">
+                    <div className="text-xs text-slate-400 mt-0.5 font-light">
                       {layer.detail}
                     </div>
                   </div>

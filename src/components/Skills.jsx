@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Code2, BrainCircuit, Wrench, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Code2, BrainCircuit, Wrench, Sparkles } from 'lucide-react';
 import { skillCategories } from '../data/skills';
+import CardTilt from './CardTilt';
 
 const iconMap = {
   Code2: Code2,
@@ -19,9 +20,9 @@ export default function Skills() {
   return (
     <section id="skills" className="relative py-24 px-4 md:px-8 max-w-6xl mx-auto">
       {/* Header */}
-      <div className="mb-12">
+      <div className="mb-14">
         <div className="flex items-center gap-2 font-mono text-xs text-cyan-400 tracking-widest uppercase mb-2">
-          <span className="w-2 h-2 rounded-full bg-cyan-400" />
+          <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_6px_#00f0ff]" />
           <span>02 // CAPABILITIES MATRIX</span>
         </div>
         <h2 className="text-4xl md:text-5xl font-display font-bold text-white">
@@ -55,7 +56,7 @@ export default function Skills() {
         })}
       </div>
 
-      {/* Skill Category Content Panel */}
+      {/* Skill Category Panel */}
       <AnimatePresence mode="wait">
         <motion.div
           key={activeTab}
@@ -63,11 +64,11 @@ export default function Skills() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -15 }}
           transition={{ duration: 0.4 }}
-          className="glass-panel p-6 md:p-10 rounded-3xl border border-white/10 relative overflow-hidden"
+          className="glass-panel p-6 md:p-10 rounded-3xl border border-white/10 relative overflow-hidden shadow-2xl"
         >
           <div className="flex items-center justify-between pb-6 mb-8 border-b border-white/10">
-            <div className="flex items-center gap-3">
-              <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
+            <div className="flex items-center gap-3.5">
+              <div className="p-3.5 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 shadow-[0_0_15px_rgba(0,240,255,0.15)]">
                 <IconComponent className="w-6 h-6" />
               </div>
               <div>
@@ -79,47 +80,52 @@ export default function Skills() {
                 </p>
               </div>
             </div>
-            <span className="font-mono text-xs text-cyan-400 hidden sm:inline tracking-wider">
+            <span className="font-mono text-xs text-cyan-400 hidden sm:inline tracking-wider bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">
               {currentCategory.skills.length} NODES LOADED
             </span>
           </div>
 
-          {/* Interactive Skill Cards Grid */}
+          {/* Interactive Skill Cards Grid with 3D Tilt */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {currentCategory.skills.map((skill, index) => (
               <motion.div
                 key={skill.name}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: index * 0.06 }}
-                whileHover={{ y: -4, scale: 1.02 }}
-                className="p-5 rounded-2xl bg-slate-900/60 border border-white/5 hover:border-cyan-400/40 transition-all duration-300 group relative overflow-hidden shadow-lg"
-                data-cursor="hover"
+                transition={{ duration: 0.4, delay: index * 0.05 }}
               >
-                <div
-                  className="absolute top-0 right-0 w-24 h-24 rounded-full blur-2xl opacity-20 group-hover:opacity-40 transition-opacity"
-                  style={{ backgroundColor: skill.color }}
-                />
+                <CardTilt
+                  className="p-5 rounded-2xl bg-slate-900/70 border border-white/5 hover:border-cyan-400/40 transition-all duration-300 group relative overflow-hidden shadow-lg h-full flex flex-col justify-between"
+                  maxTilt={10}
+                  data-cursor="hover"
+                >
+                  <div
+                    className="absolute top-0 right-0 w-24 h-24 rounded-full blur-2xl opacity-20 group-hover:opacity-40 transition-opacity pointer-events-none"
+                    style={{ backgroundColor: skill.color }}
+                  />
 
-                <div className="flex items-start justify-between mb-3">
-                  <div className="font-display font-bold text-lg text-white group-hover:text-cyan-300 transition-colors">
-                    {skill.name}
+                  <div>
+                    <div className="flex items-start justify-between mb-3">
+                      <div className="font-display font-bold text-lg text-white group-hover:text-cyan-300 transition-colors">
+                        {skill.name}
+                      </div>
+                      <span
+                        className="px-2.5 py-0.5 rounded-full text-[10px] font-mono tracking-wider border font-medium"
+                        style={{
+                          borderColor: `${skill.color}55`,
+                          backgroundColor: `${skill.color}15`,
+                          color: skill.color
+                        }}
+                      >
+                        {skill.level}
+                      </span>
+                    </div>
+
+                    <p className="text-xs text-slate-400 leading-relaxed font-light">
+                      {skill.desc}
+                    </p>
                   </div>
-                  <span
-                    className="px-2.5 py-0.5 rounded-full text-[10px] font-mono tracking-wider border font-medium"
-                    style={{
-                      borderColor: `${skill.color}55`,
-                      backgroundColor: `${skill.color}15`,
-                      color: skill.color
-                    }}
-                  >
-                    {skill.level}
-                  </span>
-                </div>
-
-                <p className="text-xs text-slate-400 leading-relaxed font-light">
-                  {skill.desc}
-                </p>
+                </CardTilt>
               </motion.div>
             ))}
           </div>

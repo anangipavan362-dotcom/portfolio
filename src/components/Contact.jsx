@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, Copy, Check, Linkedin, Github, MessageSquare } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import MagneticButton from './MagneticButton';
+import CardTilt from './CardTilt';
 import { personalInfo } from '../data/personal';
 
 export default function Contact() {
@@ -69,7 +70,10 @@ export default function Contact() {
           className="lg:col-span-5 flex flex-col gap-6"
         >
           {/* Email Card with 1-click copy */}
-          <div className="glass-panel p-6 rounded-3xl border border-white/10 flex items-center justify-between group">
+          <CardTilt
+            className="glass-panel p-6 rounded-3xl border border-white/10 flex items-center justify-between group"
+            maxTilt={6}
+          >
             <div className="flex items-center gap-4">
               <div className="p-3.5 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
                 <Mail className="w-6 h-6" />
@@ -95,10 +99,13 @@ export default function Contact() {
             >
               {copiedEmail ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
             </button>
-          </div>
+          </CardTilt>
 
           {/* Phone Card with 1-click copy */}
-          <div className="glass-panel p-6 rounded-3xl border border-white/10 flex items-center justify-between group">
+          <CardTilt
+            className="glass-panel p-6 rounded-3xl border border-white/10 flex items-center justify-between group"
+            maxTilt={6}
+          >
             <div className="flex items-center gap-4">
               <div className="p-3.5 rounded-2xl bg-purple-500/10 border border-purple-500/30 text-purple-400">
                 <Phone className="w-6 h-6" />
@@ -124,37 +131,41 @@ export default function Contact() {
             >
               {copiedPhone ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
             </button>
-          </div>
+          </CardTilt>
 
           {/* Social Profiles */}
           <div className="grid grid-cols-2 gap-4">
-            <a
-              href={personalInfo.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass-panel p-5 rounded-2xl border border-white/10 hover:border-cyan-400/50 flex items-center gap-3 group transition-all"
-              data-cursor="hover"
-            >
-              <Linkedin className="w-5 h-5 text-cyan-400 group-hover:scale-110 transition-transform" />
-              <div>
-                <div className="text-xs font-mono text-slate-400">CONNECT</div>
-                <div className="text-sm font-bold text-white group-hover:text-cyan-300">LinkedIn</div>
-              </div>
-            </a>
+            <CardTilt maxTilt={8}>
+              <a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-panel p-5 rounded-2xl border border-white/10 hover:border-cyan-400/50 flex items-center gap-3 group transition-all h-full"
+                data-cursor="hover"
+              >
+                <Linkedin className="w-5 h-5 text-cyan-400 group-hover:scale-110 transition-transform" />
+                <div>
+                  <div className="text-xs font-mono text-slate-400">CONNECT</div>
+                  <div className="text-sm font-bold text-white group-hover:text-cyan-300">LinkedIn</div>
+                </div>
+              </a>
+            </CardTilt>
 
-            <a
-              href={personalInfo.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass-panel p-5 rounded-2xl border border-white/10 hover:border-white/40 flex items-center gap-3 group transition-all"
-              data-cursor="hover"
-            >
-              <Github className="w-5 h-5 text-slate-200 group-hover:scale-110 transition-transform" />
-              <div>
-                <div className="text-xs font-mono text-slate-400">EXPLORE</div>
-                <div className="text-sm font-bold text-white group-hover:text-cyan-300">GitHub</div>
-              </div>
-            </a>
+            <CardTilt maxTilt={8}>
+              <a
+                href={personalInfo.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-panel p-5 rounded-2xl border border-white/10 hover:border-white/40 flex items-center gap-3 group transition-all h-full"
+                data-cursor="hover"
+              >
+                <Github className="w-5 h-5 text-slate-200 group-hover:scale-110 transition-transform" />
+                <div>
+                  <div className="text-xs font-mono text-slate-400">EXPLORE</div>
+                  <div className="text-sm font-bold text-white group-hover:text-cyan-300">GitHub</div>
+                </div>
+              </a>
+            </CardTilt>
           </div>
         </motion.div>
 

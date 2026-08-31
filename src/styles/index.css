@@ -4,29 +4,35 @@
 
 @layer base {
   :root {
-    --color-bg: #030712;
+    --bg-primary: #030712;
     --color-cyan: #00f0ff;
-    --color-blue: #3b82f6;
     --color-purple: #8b5cf6;
+    --color-blue: #3b82f6;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
   body {
-    background-color: var(--color-bg);
-    color: #f3f4f6;
+    background-color: var(--bg-primary);
+    color: #f8fafc;
     overflow-x: hidden;
-    scroll-behavior: smooth;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Custom Cybernetic Scrollbar */
+  /* Custom Slim Cyber Scrollbar */
   ::-webkit-scrollbar {
-    width: 6px;
+    width: 5px;
   }
   ::-webkit-scrollbar-track {
     background: #030712;
   }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #00f0ff55, #8b5cf655);
+    background: linear-gradient(180deg, #00f0ff66, #8b5cf666);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
@@ -34,62 +40,97 @@
   }
 }
 
-/* Clean Modern Glassmorphism Styles */
+/* Glassmorphism & Panel Surfaces */
 .glass-panel {
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(11, 18, 35, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-panel-subtle {
+  background: rgba(15, 23, 42, 0.45);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .glass-panel-hover {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .glass-panel-hover:hover {
-  border-color: rgba(0, 240, 255, 0.25);
-  box-shadow: 0 20px 45px rgba(0, 240, 255, 0.08);
+  border-color: rgba(0, 240, 255, 0.35);
+  box-shadow: 0 20px 45px rgba(0, 240, 255, 0.12), inset 0 1px 0 rgba(0, 240, 255, 0.2);
 }
 
-.glass-card-interactive {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-/* Text Gradients */
+/* Editorial Typography Gradients */
 .text-gradient-cyan {
-  background: linear-gradient(135deg, #ffffff 0%, #00f0ff 100%);
+  background: linear-gradient(135deg, #ffffff 10%, #00f0ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-gradient-purple {
-  background: linear-gradient(135deg, #00f0ff 0%, #a855f7 100%);
+  background: linear-gradient(135deg, #00f0ff 0%, #a855f7 70%, #ec4899 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.text-gradient-gold {
-  background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 100%);
+.text-gradient-silver {
+  background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Glowing Elements */
+/* Lighting & Glow Utilities */
 .glow-cyan {
-  box-shadow: 0 0 25px -5px rgba(0, 240, 255, 0.4);
+  box-shadow: 0 0 30px -5px rgba(0, 240, 255, 0.4);
 }
 
 .glow-purple {
-  box-shadow: 0 0 25px -5px rgba(139, 92, 246, 0.4);
+  box-shadow: 0 0 30px -5px rgba(139, 92, 246, 0.4);
 }
 
-/* 3D Transform Utilities */
+.glow-subtle {
+  box-shadow: 0 0 20px -5px rgba(0, 240, 255, 0.2);
+}
+
+/* 3D Perspective & Tilt */
 .preserve-3d {
   transform-style: preserve-3d;
 }
 
 .perspective-1000 {
   perspective: 1000px;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Noise & Texture Overlays (Subtle) */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  content: "";
+  opacity: 0.02;
+  pointer-events: none;
+  z-index: 1;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Scroll Progress Bar */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, #00f0ff, #8b5cf6, #ec4899);
+  transform-origin: 0%;
+  z-index: 999;
 }

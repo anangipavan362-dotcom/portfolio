@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import Scene3D from './3d/Scene3D';
 import Navbar from './components/Navbar';
 import CustomCursor from './components/CustomCursor';
 import Hero from './components/Hero';
@@ -13,9 +12,11 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import AudioToggle from './components/AudioToggle';
 import { useMediaQuery } from './hooks/useMediaQuery';
+import { useScrollProgress } from './hooks/useScrollProgress';
 
 export default function App() {
   const isMobile = useMediaQuery('(max-width: 768px)');
+  const scrollProgress = useScrollProgress();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -26,24 +27,30 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-[#030712] text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden font-sans antialiased">
-      {/* 1. Custom Desktop Dual-Ring Cursor */}
+      {/* 1. Scroll Progress Bar Indicator */}
+      <div
+        className="scroll-progress-bar"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
+
+      {/* 2. Custom Desktop Dual-Ring Cursor */}
       <CustomCursor />
 
-      {/* 2. Optional Audio Sound Effects Toggle */}
+      {/* 3. Optional Audio Sound Effects Toggle */}
       <AudioToggle />
 
-      {/* 3. Clean, Soft Ambient Atmospheric Glows (Non-intrusive) */}
+      {/* 4. Soft Ambient Atmospheric Lighting Glows */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute -top-[20%] left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-cyan-500/10 rounded-full blur-[140px]" />
-        <div className="absolute top-[40%] right-[-10%] w-[600px] h-[600px] bg-purple-500/5 rounded-full blur-[160px]" />
-        <div className="absolute bottom-[10%] left-[-10%] w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-[160px]" />
+        <div className="absolute -top-[15%] left-1/2 -translate-x-1/2 w-[850px] h-[550px] bg-cyan-500/10 rounded-full blur-[140px]" />
+        <div className="absolute top-[35%] right-[-10%] w-[650px] h-[650px] bg-purple-500/5 rounded-full blur-[160px]" />
+        <div className="absolute top-[70%] left-[-10%] w-[650px] h-[650px] bg-blue-500/5 rounded-full blur-[160px]" />
       </div>
 
-      {/* 4. Navigation Bar */}
+      {/* 5. Navigation Bar */}
       <Navbar />
 
-      {/* 5. Main Portfolio Content Sections */}
-      <main className="relative z-10 flex flex-col gap-12">
+      {/* 6. Main Portfolio Content Sections */}
+      <main className="relative z-10 flex flex-col gap-14">
         <Hero isMobile={isMobile} />
         <About isMobile={isMobile} />
         <Skills />
@@ -54,7 +61,7 @@ export default function App() {
         <Contact />
       </main>
 
-      {/* 6. Footer */}
+      {/* 7. Footer */}
       <Footer />
     </div>
   );

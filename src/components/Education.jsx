@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { GraduationCap, Award, MapPin, Calendar, CheckCircle2 } from 'lucide-react';
 import { educationData } from '../data/education';
+import CardTilt from './CardTilt';
 
 export default function Education() {
   return (
@@ -36,8 +37,11 @@ export default function Education() {
               <div className="w-2 h-2 rounded-full bg-cyan-400" />
             </div>
 
-            {/* Timeline Content Card */}
-            <div className="glass-panel p-6 md:p-8 rounded-3xl border border-white/10 hover:border-cyan-500/40 transition-all duration-300">
+            {/* Timeline Content Card with 3D Tilt */}
+            <CardTilt
+              className="glass-panel p-6 md:p-8 rounded-3xl border border-white/10 hover:border-cyan-500/40 transition-all duration-300"
+              maxTilt={6}
+            >
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div className="flex items-center gap-2 text-xs font-mono text-cyan-400">
                   <MapPin className="w-3.5 h-3.5" />
@@ -88,7 +92,7 @@ export default function Education() {
                   ))}
                 </div>
               </div>
-            </div>
+            </CardTilt>
           </motion.div>
         ))}
       </div>

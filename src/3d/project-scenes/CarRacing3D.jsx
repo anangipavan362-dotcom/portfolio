@@ -9,17 +9,15 @@ function CarRacingObjects() {
 
   useFrame((state, delta) => {
     if (!groupRef.current) return;
-    
-    // Racing car subtle steering / drift motion
+
     if (carRef.current) {
-      carRef.current.position.x = Math.sin(state.clock.elapsedTime * 2.5) * 0.4;
-      carRef.current.rotation.z = -Math.sin(state.clock.elapsedTime * 2.5) * 0.15;
-      carRef.current.position.y = 0.05 + Math.sin(state.clock.elapsedTime * 10) * 0.02; // engine vibration
+      carRef.current.position.x = Math.sin(state.clock.elapsedTime * 2.2) * 0.35;
+      carRef.current.rotation.z = -Math.sin(state.clock.elapsedTime * 2.2) * 0.12;
+      carRef.current.position.y = 0.04 + Math.sin(state.clock.elapsedTime * 9) * 0.015;
     }
 
-    // Road speed grid animation
     if (trackRef.current) {
-      trackRef.current.position.z = (trackRef.current.position.z + delta * 4) % 2;
+      trackRef.current.position.z = (trackRef.current.position.z + delta * 3.8) % 2;
     }
   });
 
@@ -29,69 +27,51 @@ function CarRacingObjects() {
       <pointLight position={[2, 3, 3]} color="#ec4899" intensity={3} />
       <pointLight position={[-2, 2, 3]} color="#00f0ff" intensity={2} />
 
-      {/* Cyberpunk Low-Poly Racing Car Model */}
+      {/* Cyberpunk Low-Poly Racing Car */}
       <group ref={carRef} position={[0, 0, 0.4]}>
-        {/* Car Main Body Chassis */}
+        {/* Chassis */}
         <mesh position={[0, 0.15, 0]}>
-          <boxGeometry args={[0.9, 0.25, 1.8]} />
+          <boxGeometry args={[0.85, 0.22, 1.7]} />
           <meshStandardMaterial color="#0f172a" roughness={0.2} metalness={0.8} />
         </mesh>
 
-        {/* Cockpit / Cabin */}
-        <mesh position={[0, 0.35, -0.1]}>
-          <boxGeometry args={[0.6, 0.22, 0.9]} />
+        {/* Cockpit Glass */}
+        <mesh position={[0, 0.32, -0.1]}>
+          <boxGeometry args={[0.55, 0.2, 0.85]} />
           <meshStandardMaterial color="#00f0ff" transparent opacity={0.6} roughness={0.1} metalness={0.9} />
         </mesh>
 
-        {/* Rear Wing / Spoiler */}
-        <mesh position={[0, 0.45, 0.75]}>
-          <boxGeometry args={[0.95, 0.06, 0.25]} />
+        {/* Rear Wing */}
+        <mesh position={[0, 0.42, 0.7]}>
+          <boxGeometry args={[0.9, 0.05, 0.22]} />
           <meshStandardMaterial color="#ec4899" emissive="#ec4899" emissiveIntensity={0.6} />
         </mesh>
 
-        {/* Neon Headlights */}
-        <mesh position={[-0.3, 0.15, -0.92]}>
-          <boxGeometry args={[0.18, 0.08, 0.05]} />
+        {/* Headlights */}
+        <mesh position={[-0.28, 0.14, -0.87]}>
+          <boxGeometry args={[0.16, 0.07, 0.05]} />
           <meshBasicMaterial color="#00f0ff" />
         </mesh>
-        <mesh position={[0.3, 0.15, -0.92]}>
-          <boxGeometry args={[0.18, 0.08, 0.05]} />
+        <mesh position={[0.28, 0.14, -0.87]}>
+          <boxGeometry args={[0.16, 0.07, 0.05]} />
           <meshBasicMaterial color="#00f0ff" />
         </mesh>
 
-        {/* Neon Taillights */}
-        <mesh position={[-0.3, 0.18, 0.92]}>
-          <boxGeometry args={[0.2, 0.08, 0.05]} />
+        {/* Taillights */}
+        <mesh position={[-0.28, 0.16, 0.87]}>
+          <boxGeometry args={[0.18, 0.07, 0.05]} />
           <meshBasicMaterial color="#ec4899" />
         </mesh>
-        <mesh position={[0.3, 0.18, 0.92]}>
-          <boxGeometry args={[0.2, 0.08, 0.05]} />
+        <mesh position={[0.28, 0.16, 0.87]}>
+          <boxGeometry args={[0.18, 0.07, 0.05]} />
           <meshBasicMaterial color="#ec4899" />
-        </mesh>
-
-        {/* 4 Glowing Wheels */}
-        <mesh position={[-0.48, 0.05, -0.5]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.16, 0.16, 0.1, 16]} />
-          <meshStandardMaterial color="#1e293b" />
-        </mesh>
-        <mesh position={[0.48, 0.05, -0.5]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.16, 0.16, 0.1, 16]} />
-          <meshStandardMaterial color="#1e293b" />
-        </mesh>
-        <mesh position={[-0.48, 0.05, 0.5]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.16, 0.16, 0.1, 16]} />
-          <meshStandardMaterial color="#1e293b" />
-        </mesh>
-        <mesh position={[0.48, 0.05, 0.5]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.16, 0.16, 0.1, 16]} />
-          <meshStandardMaterial color="#1e293b" />
         </mesh>
       </group>
 
-      {/* Endless Speed Grid Raceway Track */}
+      {/* Endless Grid Track */}
       <group ref={trackRef} position={[0, -0.15, 0]}>
         <gridHelper args={[8, 16, '#ec4899', '#3b82f6']} position={[0, 0, 0]}>
-          <lineBasicMaterial attach="material" color="#ec4899" transparent opacity={0.4} />
+          <lineBasicMaterial attach="material" color="#ec4899" transparent opacity={0.35} />
         </gridHelper>
       </group>
     </group>
@@ -100,8 +80,8 @@ function CarRacingObjects() {
 
 export default function CarRacing3D() {
   return (
-    <div className="w-full h-full min-h-[220px]">
-      <Canvas camera={{ position: [0, 1.8, 3.5], fov: 45 }} gl={{ alpha: true, antialias: true }}>
+    <div className="w-full h-full min-h-[200px]">
+      <Canvas camera={{ position: [0, 1.8, 3.4], fov: 45 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
         <CarRacingObjects />
       </Canvas>
     </div>
