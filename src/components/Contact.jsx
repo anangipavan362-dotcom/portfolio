@@ -1,6 +1,6 @@
-import React, { useState, Suspense } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Canvas } from '@react-three/fiber';
+import LazyCanvas from '../3d/LazyCanvas';
 import { Mail, Phone, MapPin, Send, Copy, Check, Linkedin, Github, MessageSquare } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import MagneticButton from './MagneticButton';
@@ -55,12 +55,10 @@ export default function Contact() {
       <div className="absolute inset-0 pointer-events-none opacity-40 z-0 flex items-center justify-center">
         <div className="w-full h-full max-w-2xl max-h-[500px]">
           <ErrorBoundary>
-            <Canvas camera={{ position: [0, 0, 4.5], fov: 45 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
-              <Suspense fallback={null}>
-                <SkillsCore />
-                <ParticleField count={80} />
-              </Suspense>
-            </Canvas>
+            <LazyCanvas camera={{ position: [0, 0, 4.5], fov: 45 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
+              <SkillsCore />
+              <ParticleField count={80} />
+            </LazyCanvas>
           </ErrorBoundary>
         </div>
       </div>

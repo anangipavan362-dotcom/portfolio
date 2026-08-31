@@ -1,6 +1,6 @@
-import React, { useState, Suspense } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Canvas } from '@react-three/fiber';
+import LazyCanvas from '../3d/LazyCanvas';
 import { Code2, BrainCircuit, Wrench, Sparkles, Terminal, Database, GitBranch, Cpu } from 'lucide-react';
 import { skillCategories } from '../data/skills';
 import CardTilt from './CardTilt';
@@ -67,11 +67,9 @@ export default function Skills() {
         {/* Mini 3D AI Technology Core Canvas */}
         <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl glass-panel border border-cyan-500/30 p-1 shrink-0 relative overflow-hidden shadow-[0_0_20px_rgba(0,240,255,0.15)] hidden sm:block">
           <ErrorBoundary>
-            <Canvas camera={{ position: [0, 0, 3.2], fov: 45 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
-              <Suspense fallback={null}>
-                <SkillsCore />
-              </Suspense>
-            </Canvas>
+            <LazyCanvas camera={{ position: [0, 0, 3.2], fov: 45 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
+              <SkillsCore />
+            </LazyCanvas>
           </ErrorBoundary>
         </div>
       </div>

@@ -1,6 +1,6 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { Canvas } from '@react-three/fiber';
+import LazyCanvas from '../3d/LazyCanvas';
 import { GraduationCap, Award, BrainCircuit, Code, Sparkles, MapPin, CheckCircle2 } from 'lucide-react';
 import { ErrorBoundary } from './ErrorBoundary';
 import HolographicCore from '../3d/HolographicCore';
@@ -124,11 +124,9 @@ export default function About({ isMobile = false }) {
 
           <div className="w-full h-full">
             <ErrorBoundary>
-              <Canvas camera={{ position: [0, 0, 4.5], fov: 45 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
-                <Suspense fallback={null}>
-                  <HolographicCore isMobile={isMobile} />
-                </Suspense>
-              </Canvas>
+              <LazyCanvas camera={{ position: [0, 0, 4.5], fov: 45 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
+                <HolographicCore isMobile={isMobile} />
+              </LazyCanvas>
             </ErrorBoundary>
           </div>
 
