@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import Navbar from './components/Navbar';
 import CustomCursor from './components/CustomCursor';
 import PageIntro from './components/PageIntro';
@@ -21,6 +21,10 @@ export default function App() {
   const [mounted, setMounted] = useState(false);
   const [introFinished, setIntroFinished] = useState(false);
 
+  const handleIntroComplete = useCallback(() => {
+    setIntroFinished(true);
+  }, []);
+
   useEffect(() => {
     setMounted(true);
   }, []);
@@ -29,8 +33,8 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-[#020617] text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden font-sans antialiased">
-      {/* 1. Cinematic Page Intro Sequence */}
-      <PageIntro onComplete={() => setIntroFinished(true)} />
+      {/* 1. Cinematic Page Intro Sequence (Plays strictly once) */}
+      <PageIntro onComplete={handleIntroComplete} />
 
       {/* 2. Scroll Progress Bar Indicator */}
       <div

@@ -7,9 +7,11 @@ export default defineConfig({
   server: {
     port: 5173,
     open: false,
+    watch: {
+      ignored: ['**/dist/**', '**/.git/**', '**/*.log']
+    }
   },
   build: {
     chunkSizeWarningLimit: 1600,
   }
 });
-

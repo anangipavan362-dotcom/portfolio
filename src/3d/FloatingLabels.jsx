@@ -18,8 +18,8 @@ export default function FloatingLabels({ isMobile = false }) {
 
   useFrame((state, delta) => {
     if (!groupRef.current) return;
-    const targetX = state.pointer.x * 0.3;
-    const targetY = state.pointer.y * 0.3;
+    const targetX = state.pointer.x * 0.25;
+    const targetY = state.pointer.y * 0.25;
     groupRef.current.rotation.y = THREE.MathUtils.damp(groupRef.current.rotation.y, targetX, 3, delta);
     groupRef.current.rotation.x = THREE.MathUtils.damp(groupRef.current.rotation.x, -targetY, 3, delta);
   });
@@ -28,25 +28,19 @@ export default function FloatingLabels({ isMobile = false }) {
 
   return (
     <group ref={groupRef}>
-      {labelsData.map((item, idx) => (
+      {labelsData.map((item) => (
         <Float
           key={item.text}
           speed={item.speed}
-          rotationIntensity={0.2}
-          floatIntensity={0.6}
+          rotationIntensity={0.15}
+          floatIntensity={0.5}
           position={item.position}
         >
-          <Html
-            center
-            distanceFactor={10}
-            zIndexRange={[100, 0]}
-            transform
-            sprite
-          >
-            <div className="select-none pointer-events-none px-2.5 py-1 rounded-md bg-slate-950/80 border border-white/10 backdrop-blur-md shadow-[0_0_15px_rgba(0,0,0,0.8)] flex items-center gap-1.5 opacity-80 hover:opacity-100 transition-opacity">
+          <Html center distanceFactor={12}>
+            <div className="select-none pointer-events-none px-2.5 py-1 rounded-md bg-slate-950/85 border border-white/10 backdrop-blur-md shadow-[0_0_15px_rgba(0,0,0,0.8)] flex items-center gap-1.5 opacity-85">
               <span
-                className="w-1.5 h-1.5 rounded-full shadow-[0_0_6px_currentColor]"
-                style={{ backgroundColor: item.color, color: item.color }}
+                className="w-1.5 h-1.5 rounded-full"
+                style={{ backgroundColor: item.color, boxShadow: `0 0 6px ${item.color}` }}
               />
               <span
                 className="font-mono text-[10px] font-bold tracking-wider"
