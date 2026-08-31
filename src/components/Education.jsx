@@ -3,39 +3,43 @@ import { motion } from 'framer-motion';
 import { GraduationCap, Award, MapPin, Calendar, CheckCircle2 } from 'lucide-react';
 import { educationData } from '../data/education';
 import CardTilt from './CardTilt';
+import SectionHeader from './SectionHeader';
 
 export default function Education() {
   return (
     <section id="education" className="relative py-24 px-4 md:px-8 max-w-6xl mx-auto">
-      {/* Header */}
-      <div className="mb-16">
-        <div className="flex items-center gap-2 font-mono text-xs text-cyan-400 tracking-widest uppercase mb-2">
-          <span className="w-2 h-2 rounded-full bg-cyan-400" />
-          <span>05 // ACADEMIC PATHWAY</span>
-        </div>
-        <h2 className="text-4xl md:text-5xl font-display font-bold text-white">
-          FUTURISTIC <span className="text-gradient-purple">TIMELINE</span>
-        </h2>
-        <p className="text-slate-400 font-mono text-xs md:text-sm mt-2 max-w-xl">
-          Structured academic education in Computer Science & Engineering (AI/ML) and distinguished secondary foundations.
-        </p>
-      </div>
+      {/* Section Header */}
+      <SectionHeader
+        tag="05 // ACADEMIC PATHWAY"
+        title="FUTURISTIC"
+        highlight="TIMELINE"
+        description="Structured academic education in Computer Science & Engineering (AI/ML) and distinguished secondary foundations."
+      />
 
-      {/* 3D Vertical Cyber Timeline */}
-      <div className="relative pl-6 md:pl-10 border-l-2 border-cyan-500/20 space-y-12">
+      {/* 3D Vertical Cyber Timeline with Progressive Illumination */}
+      <div className="relative pl-6 md:pl-10 space-y-12">
+        {/* Glowing Progress Line */}
+        <div className="absolute left-[11px] md:left-[19px] top-4 bottom-4 w-[2px] bg-gradient-to-b from-cyan-400 via-purple-500 to-cyan-500/20" />
+
         {educationData.map((item, index) => (
           <motion.div
             key={item.id}
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: -35 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: index * 0.15 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.6, delay: index * 0.15, ease: [0.16, 1, 0.3, 1] }}
             className="relative group"
           >
-            {/* Timeline Node Point with Ping Aura */}
-            <div className="absolute -left-[31px] md:-left-[47px] top-1.5 w-6 h-6 rounded-full bg-slate-950 border-2 border-cyan-400 flex items-center justify-center group-hover:scale-125 transition-transform duration-300 shadow-[0_0_15px_#00f0ff]">
+            {/* Timeline Node Point with Glowing Ring */}
+            <motion.div
+              initial={{ scale: 0 }}
+              whileInView={{ scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: index * 0.15 + 0.1 }}
+              className="absolute -left-[31px] md:-left-[47px] top-1.5 w-6 h-6 rounded-full bg-slate-950 border-2 border-cyan-400 flex items-center justify-center group-hover:scale-125 transition-transform duration-300 shadow-[0_0_15px_#00f0ff] z-10"
+            >
               <div className="w-2 h-2 rounded-full bg-cyan-400" />
-            </div>
+            </motion.div>
 
             {/* Timeline Content Card with 3D Tilt */}
             <CardTilt

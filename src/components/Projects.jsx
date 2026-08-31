@@ -5,6 +5,7 @@ import { projectsData } from '../data/projects';
 import ProjectModal from './ProjectModal';
 import { ErrorBoundary } from './ErrorBoundary';
 import CardTilt from './CardTilt';
+import SectionHeader from './SectionHeader';
 import Ecommerce3D from '../3d/project-scenes/Ecommerce3D';
 import Sensor3D from '../3d/project-scenes/Sensor3D';
 import VoiceAssistant3D from '../3d/project-scenes/VoiceAssistant3D';
@@ -23,40 +24,37 @@ export default function Projects() {
   return (
     <section id="projects" className="relative py-24 px-4 md:px-8 max-w-6xl mx-auto">
       {/* Section Header */}
-      <div className="mb-14">
-        <div className="flex items-center gap-2 font-mono text-xs text-cyan-400 tracking-widest uppercase mb-2">
-          <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_6px_#00f0ff]" />
-          <span>03 // FEATURED WORK</span>
-        </div>
-        <h2 className="text-4xl md:text-5xl font-display font-bold text-white">
-          SELECTED <span className="text-gradient-purple">PROJECTS</span>
-        </h2>
-        <p className="text-slate-400 font-mono text-xs md:text-sm mt-2 max-w-xl">
-          Engineered full-stack platforms, embedded biosensor telemetry, speech-driven AI automation, and interactive game physics engines.
-        </p>
-      </div>
+      <SectionHeader
+        tag="03 // FEATURED WORK"
+        title="SELECTED"
+        highlight="PROJECTS"
+        description="Engineered full-stack platforms, embedded biosensor telemetry, speech-driven AI automation, and interactive game physics engines."
+      />
 
-      {/* Projects Grid */}
+      {/* Projects Grid with Staggered Directional Depth Entrances */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {projectsData.map((project, index) => {
           const MiniScene = miniSceneMap[project.modelType] || Ecommerce3D;
+          // Alternate entry directions: Project 1 (index 0) from right (+40), Project 2 (index 1) from left (-40), etc.
+          const xInitial = index % 2 === 0 ? 40 : -40;
+
           return (
             <motion.div
               key={project.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ opacity: 0, x: xInitial, y: 20 }}
+              whileInView={{ opacity: 1, x: 0, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.7, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
             >
               <CardTilt
                 onClick={() => setSelectedProject(project)}
-                maxTilt={6}
-                className="glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-cyan-400/50 hover:shadow-[0_20px_50px_rgba(0,240,255,0.12)] transition-all duration-500 group cursor-pointer flex flex-col justify-between h-full"
+                maxTilt={8}
+                className="glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-cyan-400/50 hover:shadow-[0_20px_50px_rgba(0,240,255,0.14)] transition-all duration-500 group cursor-pointer flex flex-col justify-between h-full"
                 data-cursor="view"
                 data-cursor-text="VIEW"
               >
-                {/* 3D Mini Canvas Preview */}
-                <div className="relative w-full h-64 bg-slate-950/70 border-b border-white/5 overflow-hidden">
+                {/* 3D Mini Canvas Preview with Layered Parallax Container */}
+                <div className="relative w-full h-64 bg-slate-950/70 border-b border-white/5 overflow-hidden group-hover:bg-slate-950/50 transition-colors">
                   <div className="absolute top-4 left-4 z-10 flex items-center gap-2 font-mono text-xs font-bold text-cyan-400 bg-slate-900/80 px-3 py-1 rounded-full border border-cyan-500/30">
                     <span>PROJECT {project.number}</span>
                   </div>
@@ -65,9 +63,11 @@ export default function Projects() {
                     <ArrowUpRight className="w-4 h-4" />
                   </div>
 
-                  <ErrorBoundary>
-                    <MiniScene />
-                  </ErrorBoundary>
+                  <div className="w-full h-full transform group-hover:scale-105 transition-transform duration-500">
+                    <ErrorBoundary>
+                      <MiniScene />
+                    </ErrorBoundary>
+                  </div>
                 </div>
 
                 {/* Card Content Body */}
@@ -79,7 +79,7 @@ export default function Projects() {
                     <h3 className="text-2xl font-display font-bold text-white group-hover:text-cyan-300 transition-colors mb-3">
                       {project.title}
                     </h3>
-                    <p className="text-sm text-slate-400 leading-relaxed font-light mb-6">
+                    <p className="text-sm text-slate-400 group-hover:text-slate-200 leading-relaxed font-light mb-6 transition-colors">
                       {project.description}
                     </p>
                   </div>
@@ -90,7 +90,7 @@ export default function Projects() {
                       {project.techStack.map((tech) => (
                         <span
                           key={tech}
-                          className="px-2.5 py-1 rounded-md text-[11px] font-mono text-slate-300 bg-white/5 border border-white/5 group-hover:border-cyan-500/20"
+                          className="px-2.5 py-1 rounded-md text-[11px] font-mono text-slate-300 bg-white/5 border border-white/5 group-hover:border-cyan-500/20 group-hover:text-cyan-200 transition-colors"
                         >
                           {tech}
                         </span>

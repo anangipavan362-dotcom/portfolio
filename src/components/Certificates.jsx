@@ -4,45 +4,40 @@ import { Award, Eye, Calendar, Building2, CheckCircle2 } from 'lucide-react';
 import { certificatesData } from '../data/certificates';
 import CertificateModal from './CertificateModal';
 import CardTilt from './CardTilt';
+import SectionHeader from './SectionHeader';
 
 export default function Certificates() {
   const [selectedCert, setSelectedCert] = useState(null);
 
   return (
     <section id="certificates" className="relative py-24 px-4 md:px-8 max-w-6xl mx-auto">
-      {/* Header */}
-      <div className="mb-14">
-        <div className="flex items-center gap-2 font-mono text-xs text-cyan-400 tracking-widest uppercase mb-2">
-          <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_6px_#00f0ff]" />
-          <span>04 // CREDENTIALS & ACADEMICS</span>
-        </div>
-        <h2 className="text-4xl md:text-5xl font-display font-bold text-white">
-          REAL 3D <span className="text-gradient-purple">CERTIFICATES</span>
-        </h2>
-        <p className="text-slate-400 font-mono text-xs md:text-sm mt-2 max-w-xl">
-          Verified academic and professional certifications in Artificial Intelligence, C++ Systems, and Intensive Computer Programming.
-        </p>
-      </div>
+      {/* Section Header */}
+      <SectionHeader
+        tag="04 // CREDENTIALS & ACADEMICS"
+        title="REAL 3D"
+        highlight="CERTIFICATES"
+        description="Verified academic and professional certifications in Artificial Intelligence, C++ Systems, and Intensive Computer Programming."
+      />
 
       {/* 3D Certificate Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {certificatesData.map((cert, index) => (
           <motion.div
             key={cert.id}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            initial={{ opacity: 0, y: 35, scale: 0.95 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.6, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
           >
             <CardTilt
               onClick={() => setSelectedCert(cert)}
               maxTilt={8}
-              className="glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-cyan-400/50 hover:shadow-[0_20px_50px_rgba(0,240,255,0.15)] transition-all duration-500 group cursor-pointer flex flex-col justify-between h-full"
-              data-cursor="view"
-              data-cursor-text="INSPECT"
+              className="glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-cyan-400/50 hover:shadow-[0_20px_50px_rgba(0,240,255,0.18)] transition-all duration-500 group cursor-pointer flex flex-col justify-between h-full"
+              data-cursor="open"
+              data-cursor-text="OPEN"
             >
-              {/* Certificate Preview Frame */}
-              <div className="relative w-full aspect-[4/3] bg-slate-950/80 p-3 overflow-hidden border-b border-white/5 flex items-center justify-center">
+              {/* Certificate Preview Frame with Internal Parallax Sheen */}
+              <div className="relative w-full aspect-[4/3] bg-slate-950/85 p-3 overflow-hidden border-b border-white/5 flex items-center justify-center">
                 <img
                   src={cert.image}
                   alt={cert.title}

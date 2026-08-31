@@ -5,28 +5,47 @@ import { GraduationCap, Award, BrainCircuit, Code, Sparkles, MapPin, CheckCircle
 import { ErrorBoundary } from './ErrorBoundary';
 import HolographicCore from '../3d/HolographicCore';
 import CardTilt from './CardTilt';
+import SectionHeader from './SectionHeader';
 import { personalInfo } from '../data/personal';
 
 export default function About({ isMobile = false }) {
+  const cardContainerVariants = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.2
+      }
+    }
+  };
+
+  const cardItemVariants = {
+    hidden: { opacity: 0, y: 25, scale: 0.95 },
+    show: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] }
+    }
+  };
+
   return (
     <section id="about" className="relative py-24 px-4 md:px-8 max-w-6xl mx-auto">
-      {/* Header */}
-      <div className="mb-14">
-        <div className="flex items-center gap-2 font-mono text-xs text-cyan-400 tracking-widest uppercase mb-2">
-          <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_6px_#00f0ff]" />
-          <span>01 // DIGITAL PROFILE</span>
-        </div>
-        <h2 className="text-4xl md:text-5xl font-display font-bold text-white">
-          ABOUT <span className="text-gradient-purple">ME</span>
-        </h2>
-      </div>
+      {/* Animated Section Header */}
+      <SectionHeader
+        tag="01 // DIGITAL PROFILE"
+        title="ABOUT"
+        highlight="ME"
+        description="Academic profile, cognitive focus, and practical development specializations."
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         {/* Left Column: Glass Profile Bio */}
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
+          initial={{ opacity: 0, x: -40 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-7 flex flex-col gap-6"
         >
@@ -60,19 +79,20 @@ export default function About({ isMobile = false }) {
             </div>
           </div>
 
-          {/* 4 Metric Information Cards with 3D Tilt */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {personalInfo.metrics.map((m, idx) => (
-              <motion.div
-                key={m.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-              >
+          {/* 4 Metric Information Cards with Staggered Entrance & 3D Tilt */}
+          <motion.div
+            variants={cardContainerVariants}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: "-50px" }}
+            className="grid grid-cols-2 sm:grid-cols-4 gap-4"
+          >
+            {personalInfo.metrics.map((m) => (
+              <motion.div key={m.label} variants={cardItemVariants}>
                 <CardTilt
                   className="glass-panel p-4 rounded-2xl border border-white/5 hover:border-cyan-500/40 transition-all duration-300 group h-full flex flex-col justify-between"
                   maxTilt={8}
+                  data-cursor="hover"
                 >
                   <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider mb-1">
                     {m.label}
@@ -86,16 +106,16 @@ export default function About({ isMobile = false }) {
                 </CardTilt>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </motion.div>
 
         {/* Right Column: 3D Holographic AI Core */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-5 h-[360px] md:h-[450px] rounded-3xl glass-panel relative overflow-hidden border border-cyan-500/20 p-2 flex flex-col justify-between"
+          initial={{ opacity: 0, scale: 0.85, x: 40 }}
+          whileInView={{ opacity: 1, scale: 1, x: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-5 h-[360px] md:h-[460px] rounded-3xl glass-panel relative overflow-hidden border border-cyan-500/20 p-2 flex flex-col justify-between shadow-2xl"
         >
           <div className="absolute top-4 left-4 z-10 flex items-center gap-2 font-mono text-[11px] text-cyan-400 tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
